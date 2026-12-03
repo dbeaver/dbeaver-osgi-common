@@ -1,6 +1,6 @@
 /*
  * DBeaver - Universal Database Manager
- * Copyright (C) 2010-2024 DBeaver Corp and others
+ * Copyright (C) 2010-2026 DBeaver Corp and others
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package com.dbeaver.osgi.dependency.processing.util;
+
+import org.jkiss.code.NotNull;
 
 import java.util.Objects;
 
@@ -73,14 +75,13 @@ public class Version implements Comparable<Version> {
     }
 
     @Override
-    public int compareTo(Version o) {
+    public int compareTo(@NotNull Version o) {
         int dif = major - o.major;
         if (dif != 0) return dif;
         dif = minor - o.minor;
         if (dif != 0) return dif;
         dif = micro - o.micro;
         if (dif != 0) return dif;
-        // Delta?
-        return 0;
+        return Objects.requireNonNullElse(delta, "").compareTo(Objects.requireNonNullElse(o.delta, ""));
     }
 }
