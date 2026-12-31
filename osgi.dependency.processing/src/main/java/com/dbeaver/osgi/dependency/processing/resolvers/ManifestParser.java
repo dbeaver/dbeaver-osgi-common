@@ -103,7 +103,7 @@ public class ManifestParser {
         String value = attributes.getValue("Fragment-Host");
         Matcher matcher = VERSION_REGEX.matcher(value);
         VersionRange range = null;
-        if (matcher.matches()) {
+        if (matcher.find()) {
             String group = matcher.group(1);
             range = VersionRange.fromString(group);
         }
